@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruinstrike — co-op dungeon crawler RPG (geliştiriliyor) | Çağlar Arslan</title>
+<meta name="description" content="Ruinstrike: Godot 4.7 ile geliştirilen, üçüncü şahıs kameralı, 1–4 kişilik co-op dungeon crawler RPG. Geliştirme süreci ve Ruinstrike Autonomous görev altyapısı.">
+<link rel="canonical" href="https://c4glars.github.io/projeler/ruinstrike/">
+<link rel="alternate" hreflang="tr" href="https://c4glars.github.io/projeler/ruinstrike/">
+<link rel="alternate" hreflang="en" href="https://c4glars.github.io/en/projects/ruinstrike/">
+<link rel="alternate" hreflang="x-default" href="https://c4glars.github.io/projeler/ruinstrike/">
+<meta name="theme-color" content="#0c1628">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="c4glars.github.io">
+<meta property="og:title" content="Ruinstrike — 1–4 kişilik co-op dungeon crawler RPG">
+<meta property="og:description" content="Godot 4.7 ile aktif geliştirme: zindan prototipleri, çok oyunculu testler ve Claude Code + Codex ile yürüyen Ruinstrike Autonomous altyapısı.">
+<meta property="og:url" content="https://c4glars.github.io/projeler/ruinstrike/">
+<meta property="og:image" content="https://c4glars.github.io/assets/img/og-ruinstrike.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<script src="/assets/js/js-on.js?v=8"></script>
+<script src="/assets/js/site.js?v=8" defer></script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Çağlar Arslan, ana sayfa"><span class="mark" aria-hidden="true">ÇA</span><span class="brand-name">Çağlar Arslan</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-menu"/></svg></button>
+    <nav id="site-nav" class="site-nav" aria-label="Ana menü">
+      <ul class="nav-list">
+        <li class="proj-group">
+          <button class="proj-toggle" type="button" aria-expanded="true" aria-controls="proj-links">Projelerim<svg class="icon chev" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-chev"/></svg></button>
+          <ul id="proj-links" class="proj-links">
+            <li><a class="pl pl-bg" href="/projeler/bloomguard/">Bloomguard</a></li>
+            <li><a class="pl pl-rs" href="/projeler/ruinstrike/" aria-current="page">Ruinstrike</a></li>
+            <li><a class="pl pl-sb" href="/projeler/sinyalbot/">Sinyalbot</a></li>
+          </ul>
+        </li>
+        <li class="nav-how-li"><a class="nav-how" href="/#nasil">Nasıl çalışıyorum?</a></li>
+        <li class="nav-how-li"><a class="nav-how" href="/#hakkimda">Hakkımda</a></li>
+      </ul>
+      <a class="lang-switch" href="/en/projects/ruinstrike/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="nav-gh" href="https://github.com/c4glars" rel="noopener" aria-label="GitHub profilim"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-github"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Ana sayfa</a> / Projeler / Ruinstrike</p>
+    <header class="p-hero banner" style="--c:var(--c-rs)">
+      <img class="banner-bg" src="/assets/img/cover-ruinstrike.webp" width="1200" height="750" alt="" aria-hidden="true" fetchpriority="high">
+      <span class="badge banner-badge">Geliştirme görüntüsü</span>
+      <div class="banner-glow" aria-hidden="true"></div>
+      <div class="tags"><span class="tag dev">Aktif geliştirme</span><span class="tag">Godot 4.7</span><span class="tag">Co-op 1–4</span><span class="tag">3D</span></div>
+      <h1>Ruinstrike</h1>
+      <p class="lead narrow">Üçüncü şahıs kameralı, 1–4 kişilik co-op dungeon crawler RPG. Merkezde hazırlan, zindana gir, boss’u yen ve ganimetle merkeze dönerek ekipmanını geliştir.</p>
+      <dl class="facts">
+        <div><dt>Durum</dt><dd>Prototip ve altyapı aşaması</dd></div>
+        <div><dt>Başlangıç</dt><dd>11 Aralık 2026</dd></div>
+        <div><dt>Son durum kaydı</dt><dd>15 Aralık 2026 · 4 takvim günü</dd></div>
+        <div class="fact-est"><dt>Tahmini kapalı test</dt><dd>Ocak 2027</dd></div>
+        <div class="fact-est"><dt>Tahmini tam sürüm</dt><dd>2028</dd></div>
+      </dl>
+      <p class="est-note">Tarihler kaba tahmindir, söz değildir. Ayrıntısı <a href="#takvim">tahmini takvimde</a>.</p>
+      <ul class="toc" aria-label="Sayfa içi">
+        <li><a href="#galeri">Görseller</a></li><li><a href="#oynanis">Oynanış</a></li><li><a href="#yol">Yol haritası</a></li><li><a href="#takvim">Tahmini takvim</a></li><li><a href="#kapsam">Kapsam ve 3D modeller</a></li><li><a href="#tarihce">Geliştirme tarihi</a></li><li><a href="#rol">Rolüm</a></li><li><a href="#autonomous">Ruinstrike Autonomous</a></li>
+      </ul>
+    </header>
+
+    <section id="galeri" class="p-section gal-top">
+      <div class="sec-head-row">
+        <h2>Görseller</h2>
+        <p class="proto-note"><span class="badge proto">PROTOTİP</span> Bu sayfadaki bütün görüntüler geliştirme aşamasındaki prototiplerden. Son oyunda değişecek.</p>
+      </div>
+      <div class="gallery feature">
+        <figure class="shot big">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-maden.webp" data-caption="PROTOTİP · Cüce Madenleri: ray makası ve göçük"><img src="/assets/img/rs-maden.webp" width="560" height="293" style="--ar:560/293" alt="Cüce Madenleri prototipi: ahşap iskeleler, maden arabası ve fenerler arasında karakter" loading="lazy"></button>
+          <figcaption>Cüce Madenleri: ray makası ve göçük</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-savas.webp" data-caption="PROTOTİP · Savaş prototipi"><img src="/assets/img/rs-savas.webp" width="960" height="540" style="--ar:960/540" alt="Taş zindanda savaşçı karakter, kuklalara karşı savaş testi" loading="lazy"></button>
+          <figcaption>Savaş prototipi</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-lav.webp" data-caption="PROTOTİP · Lav Kalesi"><img src="/assets/img/rs-lav.webp" width="560" height="293" style="--ar:560/293" alt="Lav Kalesi prototipi: zeminde parlayan lav çatlakları" loading="lazy"></button>
+          <figcaption>Lav Kalesi</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-kristal.webp" data-caption="PROTOTİP · Kristal Mağaraları"><img src="/assets/img/rs-kristal.webp" width="560" height="293" style="--ar:560/293" alt="Kristal Mağaraları prototipi: mor taş zemin ve kristal sütunlar" loading="lazy"></button>
+          <figcaption>Kristal Mağaraları</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-boss.webp" data-caption="PROTOTİP · Boss çalışması: ejderha"><img src="/assets/img/rs-boss.webp" width="1280" height="480" style="--ar:1280/480" alt="Ejderha boss modelinin farklı pozlarda ön izlemeleri" loading="lazy"></button>
+          <figcaption>Boss çalışması: ejderha</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-karakter.webp" data-caption="PROTOTİP · Karakter ve ekipman çalışması"><img src="/assets/img/rs-karakter.webp" width="1280" height="400" style="--ar:1280/400" alt="Savaşçı karakterin dört farklı ekipman ve poz denemesi" loading="lazy"></button>
+          <figcaption>Karakter ve ekipman çalışması</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-modeller.webp" data-caption="PROTOTİP · Çevre ve ekipman modelleri"><img src="/assets/img/rs-modeller.webp" width="1400" height="1260" style="--ar:1400/1260" alt="Fıçı, sandık, kapı, silah, kalkan ve meşale gibi çevre ve ekipman modelleri ızgarası" loading="lazy"></button>
+          <figcaption>Çevre ve ekipman modelleri</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-zindan.webp" data-caption="PROTOTİP · Unutulmuş Kale zindanı"><img src="/assets/img/rs-zindan.webp" width="1280" height="720" style="--ar:1280/720" alt="Meşalelerle aydınlatılmış taş zindan odası" loading="lazy"></button>
+          <figcaption>Unutulmuş Kale zindanı</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-merkez.webp" data-caption="PROTOTİP · Ana menü ve arkasında merkez şehir (oyun içinden, 16 Aralık)"><img src="/assets/img/rs-merkez.webp" width="1280" height="720" style="--ar:1280/720;object-position:left center" alt="Ana menü: solda Oyna, Ayarlar, Çıkış düğmeleri; arkada çeşmeli meydan ve pazar tezgâhları olan merkez şehir" loading="lazy"></button>
+          <figcaption>Merkez şehir ve ana menü</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-ekipman-ekrani.webp" data-caption="PROTOTİP · Envanter ve ekipman ekranı (oyun içinden, 16 Aralık)"><img src="/assets/img/rs-ekipman-ekrani.webp" width="1280" height="720" style="--ar:1280/720" alt="Envanter penceresi: sınıf, seviye, altın, güç değerleri ve beş farklı nadirlikte Kralın Kılıcı listesi" loading="lazy"></button>
+          <figcaption>Ekipman ekranı</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTİP</span>
+          <button type="button" data-full="/assets/img/rs-coop.webp" data-caption="PROTOTİP · Dört kişilik co-op savaş arayüzü (oyun içinden, 16 Aralık)"><img src="/assets/img/rs-coop.webp" width="1280" height="720" style="--ar:1280/720" alt="Zindanda savaş: sol üstte üç takım arkadaşının can çubukları, altta yetenek çubuğu, karşıda iki iskelet savaşçı" loading="lazy"></button>
+          <figcaption>Co-op savaş arayüzü</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="amac" class="p-section">
+      <div class="two-col">
+        <div>
+          <h2>Amaç ve kime hitap ediyor?</h2>
+          <p>Arkadaşlarıyla birlikte kısa ama dolu zindan koşuları yapmak isteyen oyuncular için bir co-op RPG. Her koşu aynı döngüye dayanıyor: hazırlan, zindana gir, boss’u yen, ganimetle dön ve güçlen.</p>
+        </div>
+        <div>
+          <h2>Bugüne kadar</h2>
+          <ul class="clean">
+            <li>Üçüncü şahıs kamera, hafif ve ağır saldırı, blok, kaçınma ve stamina</li>
+            <li>Yol haritası belgesine göre 10 oynanabilir zindan prototipi, 6 sınıf, 18 uzmanlık ve 36 aktif yetenek</li>
+            <li>Yerel ağda bir host ve üç istemciyle çok oyunculu testler</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="oynanis" class="p-section">
+      <h2>Oynanış nasıl?</h2>
+      <ol class="loop" aria-label="Oyun döngüsü">
+        <li><b>Merkez</b><span>Ekipmanı hazırla, görev al, takımı topla</span></li>
+        <li><b>Zindan</b><span>Odaları temizle, tuzakları ve ortamı yönet</span></li>
+        <li><b>Boss</b><span>Saldırı dizilerini oku, takımla karşı saldırı yap</span></li>
+        <li><b>Ganimet</b><span>Kişisel ödül: herkes kendi payını alır</span></li>
+        <li><b>Geliştir</b><span>Demircide yükselt, set tamamla, merkeze dön</span></li>
+      </ol>
+      <div class="play-grid">
+        <article class="play-card"><h3>Savaş</h3><p>Hafif ve ağır saldırı, blok, kaçınma ve stamina. Her hareket stamina harcıyor; boşa harcayan oyuncu bloklayamıyor. Boss’un sarsıntı saldırısı kaçırılırsa kısa bir karşı saldırı penceresi açılıyor.</p></article>
+        <article class="play-card"><h3>Sınıflar ve yetenekler</h3><p>6 sınıf, sınıf başına 6 aktif yetenek (toplam 36), her yetenek için 3 yükseltme kademesi. 18 uzmanlık yolu var; her yolun 8. seviyesinde bir kilit taşı yeteneği açılıyor.</p></article>
+        <article class="play-card"><h3>Ekipman</h3><p>Demirci, ekipman setleri, sınıfa özel eşyalar ve iki eşyayı yan yana karşılaştırma. Görevler ve karakter ekranı aynı menü düzenini kullanıyor.</p></article>
+        <article class="play-card"><h3>Co-op</h3><p>1–4 oyuncu. Oyunu bir oyuncu host olarak açıyor. Kopan oyuncu aynı yerine geri dönebiliyor. Düşen takım arkadaşı E tuşuyla kaldırılıyor. Ödüller kişisel.</p></article>
+        <article class="play-card"><h3>Zindan mekanikleri</h3><p>Her zindanın kendine özgü bir kuralı var. Batık Şehir’de gelgit, nefes ve hava cepleri; Cüce Madenleri’nde ray makası, refakat görevi ve göçük; Dağ Tapınağı’nda rüzgâr, siper ve uçurum.</p></article>
+        <article class="play-card"><h3>Zorluk</h3><p>Şu an normal ve zor mod var. Zor modda düşmanların canı 1,2, hasarı 1,12 kat, ödüller 1,6 kat; bu katsayılar deneme değerleri. Hedef dört zorluk seviyesi.</p></article>
+      </div>
+    </section>
+
+    <section id="yol" class="p-section">
+      <h2>Yol haritası</h2>
+      <p class="muted">Geliştirme 20 aşamaya bölündü. Yeşil kısımlar tamamlanan ve üzerinde çalışılan aşamalar, sarılar kalan görevler.</p>
+      <ul class="road-legend" aria-hidden="true">
+        <li class="done">Tamamlandı</li><li class="wip">Üzerinde çalışılıyor</li><li class="next">Sıradaki hedef</li><li class="todo">Kalan</li>
+      </ul>
+      <div class="road">
+        <svg class="road-svg" viewBox="0 0 1060 640" aria-hidden="true" focusable="false"><path class="rp done" d="M150,70 L340,70"/><path class="rp done" d="M340,70 L530,70"/><path class="rp done" d="M530,70 L720,70"/><path class="rp done" d="M720,70 L910,70"/><path class="rp done" d="M910,70 C1020,70 1020,220 910,220"/><path class="rp done" d="M910,220 L720,220"/><path class="rp done" d="M720,220 L530,220"/><path class="rp done" d="M530,220 L340,220"/><path class="rp todo" d="M340,220 L150,220"/><path class="rp todo" d="M150,220 C40,220 40,370 150,370"/><path class="rp todo" d="M150,370 L340,370"/><path class="rp todo" d="M340,370 L530,370"/><path class="rp todo" d="M530,370 L720,370"/><path class="rp todo" d="M720,370 L910,370"/><path class="rp todo" d="M910,370 C1020,370 1020,520 910,520"/><path class="rp todo" d="M910,520 L720,520"/><path class="rp todo" d="M720,520 L530,520"/><path class="rp todo" d="M530,520 L340,520"/><path class="rp todo" d="M340,520 L150,520"/><g class="rn done"><circle cx="150" cy="70" r="20"/><text class="num" x="150" y="76">1</text><text class="lab" x="150" y="112"><tspan x="150" dy="0">Kurulum, sürüm ve</tspan><tspan x="150" dy="17">test altyapısı</tspan></text><text class="when" x="150" y="40">11 Ara</text></g><g class="rn done"><circle cx="340" cy="70" r="20"/><text class="num" x="340" y="76">2</text><text class="lab" x="340" y="112"><tspan x="340" dy="0">İlk oynanabilir</tspan><tspan x="340" dy="17">prototip: hareket,</tspan><tspan x="340" dy="17">kamera, savaş</tspan></text><text class="when" x="340" y="40">13 Ara</text></g><g class="rn wip"><circle cx="530" cy="70" r="20"/><text class="num" x="530" y="76">3</text><text class="lab" x="530" y="112"><tspan x="530" dy="0">Çok oyunculu</tspan><tspan x="530" dy="17">altyapı: host,</tspan><tspan x="530" dy="17">kimlik, kayıt</tspan></text></g><g class="rn wip"><circle cx="720" cy="70" r="20"/><text class="num" x="720" y="76">4</text><text class="lab" x="720" y="112"><tspan x="720" dy="0">Karakter ve</tspan><tspan x="720" dy="17">animasyon</tspan></text></g><g class="rn wip"><circle cx="910" cy="70" r="20"/><text class="num" x="910" y="76">5</text><text class="lab" x="910" y="112"><tspan x="910" dy="0">Savaş ve</tspan><tspan x="910" dy="17">yetenekler</tspan></text></g><g class="rn wip"><circle cx="910" cy="220" r="20"/><text class="num" x="910" y="226">6</text><text class="lab" x="910" y="262"><tspan x="910" dy="0">Ekipman ve</tspan><tspan x="910" dy="17">envanter</tspan></text></g><g class="rn wip"><circle cx="720" cy="220" r="20"/><text class="num" x="720" y="226">7</text><text class="lab" x="720" y="262"><tspan x="720" dy="0">Modüler zindan</tspan><tspan x="720" dy="17">sistemi</tspan></text></g><g class="rn wip"><circle cx="530" cy="220" r="20"/><text class="num" x="530" y="226">8</text><text class="lab" x="530" y="262"><tspan x="530" dy="0">Düşman yapay</tspan><tspan x="530" dy="17">zekâsı</tspan></text></g><g class="rn wip"><circle cx="340" cy="220" r="20"/><text class="num" x="340" y="226">9</text><text class="lab" x="340" y="262"><tspan x="340" dy="0">Boss sistemi</tspan></text></g><g class="rn next"><g class="here"><circle cx="150" cy="220" r="30"/></g><circle cx="150" cy="220" r="20"/><text class="num" x="150" y="226">10</text><text class="lab" x="150" y="262"><tspan x="150" dy="0">Kale uçtan uca +</tspan><tspan x="150" dy="17">kapalı test</tspan></text><text class="when" x="150" y="190">Ocak 2027</text></g><g class="rn todo"><circle cx="150" cy="370" r="20"/><text class="num" x="150" y="376">11</text><text class="lab" x="150" y="412"><tspan x="150" dy="0">Lobi ve sosyal</tspan><tspan x="150" dy="17">sistemler</tspan></text></g><g class="rn todo"><circle cx="340" cy="370" r="20"/><text class="num" x="340" y="376">12</text><text class="lab" x="340" y="412"><tspan x="340" dy="0">İlerleme,</tspan><tspan x="340" dy="17">görevler, ekonomi</tspan></text></g><g class="rn todo"><circle cx="530" cy="370" r="20"/><text class="num" x="530" y="376">13</text><text class="lab" x="530" y="412"><tspan x="530" dy="0">Kalan zindanlar ve</tspan><tspan x="530" dy="17">içerik</tspan></text></g><g class="rn todo"><circle cx="720" cy="370" r="20"/><text class="num" x="720" y="376">14</text><text class="lab" x="720" y="412"><tspan x="720" dy="0">Nihai arayüz</tspan></text></g><g class="rn todo"><circle cx="910" cy="370" r="20"/><text class="num" x="910" y="376">15</text><text class="lab" x="910" y="412"><tspan x="910" dy="0">Ses, efekt ve</tspan><tspan x="910" dy="17">görsel kalite</tspan></text></g><g class="rn todo"><circle cx="910" cy="520" r="20"/><text class="num" x="910" y="526">16</text><text class="lab" x="910" y="562"><tspan x="910" dy="0">Endgame, sezon ve</tspan><tspan x="910" dy="17">etkinlikler</tspan></text></g><g class="rn todo"><circle cx="720" cy="520" r="20"/><text class="num" x="720" y="526">17</text><text class="lab" x="720" y="562"><tspan x="720" dy="0">Güvenlik ve</tspan><tspan x="720" dy="17">yönetim paneli</tspan></text></g><g class="rn todo"><circle cx="530" cy="520" r="20"/><text class="num" x="530" y="526">18</text><text class="lab" x="530" y="562"><tspan x="530" dy="0">Optimizasyon ve</tspan><tspan x="530" dy="17">regresyon</tspan></text></g><g class="rn todo"><circle cx="340" cy="520" r="20"/><text class="num" x="340" y="526">19</text><text class="lab" x="340" y="562"><tspan x="340" dy="0">Alfa / Beta:</tspan><tspan x="340" dy="17">gerçek oyuncu</tspan><tspan x="340" dy="17">testi</tspan></text></g><g class="rn todo"><circle cx="150" cy="520" r="20"/><text class="num" x="150" y="526">20</text><text class="lab" x="150" y="562"><tspan x="150" dy="0">Steam mağaza</tspan><tspan x="150" dy="17">sayfası ve yayın</tspan></text></g></svg>
+        <ol class="road-list">
+          <li class="done"><span class="rn-num">1</span><span class="rn-name">Kurulum, sürüm ve test altyapısı</span><span class="rn-st">Tamamlandı · 11 Ara</span></li>
+          <li class="done"><span class="rn-num">2</span><span class="rn-name">İlk oynanabilir prototip: hareket, kamera, savaş</span><span class="rn-st">Tamamlandı · 13 Ara</span></li>
+          <li class="wip"><span class="rn-num">3</span><span class="rn-name">Çok oyunculu altyapı: host, kimlik, kayıt</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">4</span><span class="rn-name">Karakter ve animasyon</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">5</span><span class="rn-name">Savaş ve yetenekler</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">6</span><span class="rn-name">Ekipman ve envanter</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">7</span><span class="rn-name">Modüler zindan sistemi</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">8</span><span class="rn-name">Düşman yapay zekâsı</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="wip"><span class="rn-num">9</span><span class="rn-name">Boss sistemi</span><span class="rn-st">Üzerinde çalışılıyor</span></li>
+          <li class="next"><span class="rn-num">10</span><span class="rn-name">Unutulmuş Kale uçtan uca + 4 kişilik kapalı test</span><span class="rn-st">Sıradaki hedef · Ocak 2027</span></li>
+          <li class="todo"><span class="rn-num">11</span><span class="rn-name">Lobi ve sosyal sistemler</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">12</span><span class="rn-name">İlerleme, görevler, ekonomi</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">13</span><span class="rn-name">Kalan zindanlar ve içerik</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">14</span><span class="rn-name">Nihai arayüz</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">15</span><span class="rn-name">Ses, efekt ve görsel kalite</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">16</span><span class="rn-name">Endgame, sezon ve etkinlikler</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">17</span><span class="rn-name">Güvenlik ve yönetim paneli</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">18</span><span class="rn-name">Optimizasyon ve regresyon</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">19</span><span class="rn-name">Alfa / Beta: gerçek oyuncu testi</span><span class="rn-st">Kalan</span></li>
+          <li class="todo"><span class="rn-num">20</span><span class="rn-name">Steam mağaza sayfası ve yayın</span><span class="rn-st">Kalan</span></li>
+        </ol>
+      </div>
+      <p class="muted small">Aşamalar birbirinin içine geçiyor: savaş, ekipman ve zindan sistemleri aynı anda geliştiriliyor. Aşama listesi projenin geliştirme sırası belgesinden alındı.</p>
+    </section>
+
+    <section id="takvim" class="p-section">
+      <h2>Tahmini takvim</h2>
+      <ol class="est-list">
+        <li class="near"><span class="est-when">Ocak 2027</span><b>Kapalı oynanış testi</b><span>Unutulmuş Kale baştan sona: giriş, boss, ganimet ve merkeze dönüş. Dört gerçek oyuncuyla. İç planlama tahmini 2–4 hafta.</span></li>
+        <li><span class="est-when">2027 ortası</span><b>Steam demosu</b><span>Birkaç zindan, nihai modellere yakın görünüm, Steam üzerinden çok oyunculu bağlantı.</span></li>
+        <li><span class="est-when">2027 sonu – 2028 ortası</span><b>Erken erişim</b><span>İlk 15 zindan, merkez şehir, ilerleme ve ekonomi.</span></li>
+        <li><span class="est-when">2028</span><b>Tam sürüm</b><span>25 ana zindan, gizli zindanlar, raidler ve endgame modları.</span></li>
+      </ol>
+      <p class="note warn">Bunlar kaba tahminler, söz verilmiş tarihler değil. Yalnız kapalı test tahmini bir iç plana dayanıyor. Diğerleri belgelenmiş kapsamdan (25 zindan, 3.500’den fazla 3D varlık) çıkarıldı. Üretim hızı ölçüldükçe güncellenecek.</p>
+    </section>
+
+    <section id="kapsam" class="p-section">
+      <h2>Kapsam: ne kadar içerik gerekiyor?</h2>
+      <p class="muted">Planlanan tam oyun için hedef sayılar ve bugünkü durum. Özellikle 3D modellerde yolun çok başındayız.</p>
+      <div class="kstats">
+          <div class="kstat"><b>25</b><span class="kl">ana zindan</span><span class="cur">10’u oynanabilir prototip</span><div class="bar" role="img" aria-label="40% tamamlandı"><span style="width:40%"></span></div></div>
+          <div class="kstat"><b>10</b><span class="kl">gizli / ek zindan</span><span class="cur">henüz yok</span><div class="bar" role="img" aria-label="0% tamamlandı"><span style="width:1.5%"></span></div></div>
+          <div class="kstat"><b>5</b><span class="kl">raid</span><span class="cur">henüz yok</span><div class="bar" role="img" aria-label="0% tamamlandı"><span style="width:1.5%"></span></div></div>
+          <div class="kstat"><b>40</b><span class="kl">final boss</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>80</b><span class="kl">miniboss</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>300+</b><span class="kl">normal ve elit canavar</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>350+</b><span class="kl">silah</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>100+</b><span class="kl">zırh seti</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>3.500+</b><span class="kl">özgün 3D varlık</span><span class="cur">oyun klasöründe şu an 62 model dosyası</span><div class="bar" role="img" aria-label="1.8% tamamlandı"><span style="width:1.8%"></span></div><small>Renk ve LOD varyasyonları ayrı sayılmıyor. 62 dosyanın bir kısmı aday ve geçici modeller.</small></div>
+          <div class="kstat"><b>6 / 18</b><span class="kl">sınıf / uzmanlık</span><span class="cur">altyapısı hazır, 36 aktif yetenek</span><div class="bar" role="img" aria-label="100% tamamlandı"><span style="width:100%"></span></div></div>
+          <div class="kstat"><b>1 + 3</b><span class="kl">ana merkez + şehir</span><span class="cur">hedef</span></div>
+          <div class="kstat"><b>4</b><span class="kl">zorluk seviyesi</span><span class="cur">şu an 2’si var: normal ve zor</span><div class="bar" role="img" aria-label="50% tamamlandı"><span style="width:50%"></span></div></div>
+      </div>
+      <p class="muted small">Dış modelleme hizmetleri için bütün proje boyunca toplam 100 dolarlık bir tavan var; öncelik ücretsiz ve yerel araçlar. Hedef donanım: Radeon RX 7600 (8 GB) ve 16 GB RAM.</p>
+    </section>
+
+    <section id="tarihce" class="p-section">
+      <h2>Geliştirme tarihi</h2>
+      <p class="muted">İlk kurulumdan 15 Aralık durum kaydına 4 takvim günü geçti. Bu süre ilk prototip ve altyapı aşamasını kapsıyor.</p>
+      <ol class="timeline">
+        <li><time datetime="2026-12-11">11 Aralık 2026</time><p>Godot projesi ve teknik altyapı kuruldu.</p></li>
+        <li><span class="when">İlk prototip</span><p>Üçüncü şahıs kamera, hafif ve ağır saldırı, blok, kaçınma, stamina ve ilk zindan döngüsü geliştirildi.</p></li>
+        <li><time datetime="2026-12-14">14 Aralık</time><p>Yol haritasında 10 oynanabilir zindan prototipi, 6 sınıf ve 18 uzmanlık belgelendi. Bir host ve üç istemciyle yerel ağda savaş durumu, yeniden bağlanma ve ödüller kontrol edildi.</p></li>
+        <li><time datetime="2026-12-15">15 Aralık</time><p>Yeni zindanlar üzerinde çalışıldı, savaş arayüzü ortak temaya taşındı ve karakter üretim hattı denendi. Dört süreçli yerel zor mod testinde Kale geçti. Batık Şehir’de test boss aşamasında kaldı.</p></li>
+        <li class="now"><span class="when">Güncel aşama</span><p>Zindan prototipleri, karakter ve ekipman üretimi, savaş arayüzü ve çok oyunculu testler.</p></li>
+        <li class="next"><span class="when">Sıradaki hedef</span><p>Bir zindanı girişten ganimet ve merkeze dönüşe kadar tamamlayıp dört gerçek oyuncuyla kapalı oynanış testine çıkmak.</p></li>
+      </ol>
+    </section>
+
+    <section id="rol" class="p-section">
+      <h2>Benim rolüm ve AI araçlarını nasıl kullanıyorum?</h2>
+      <div class="two-col">
+        <div>
+          <h3>Ben</h3>
+          <ul class="clean">
+            <li>Oyunun yönünü, sanat tarzını ve öncelikleri belirliyorum.</li>
+            <li>Kritik kararları onaylıyorum. Onay gerektiren işler ben onaylamadan ilerlemiyor.</li>
+            <li>Çıkan prototipleri ve test raporlarını inceliyorum.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Claude Code ve Codex</h3>
+          <ul class="clean">
+            <li>Kodu, testleri ve karakter üretim hattını uyguluyor.</li>
+            <li>Çok oyunculu senaryoları birden fazla yerel süreçle çalıştırıp raporluyor.</li>
+            <li>Her işi aşağıdaki <a href="#autonomous">Ruinstrike Autonomous</a> altyapısı üzerinden kaydediyor.</li>
+            <li>15 Aralık’tan beri iş bölümü şöyle: Claude Fable proje beyni, Claude Opus oturumları işçi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="hikaye" class="p-section">
+      <h2>Somut bir konu: dört oyunculu testi tek bilgisayarda çalıştırmak</h2>
+      <div class="two-col">
+        <div>
+          <h3>Sorun</h3>
+          <p>Co-op bir oyunda en kolay bozulan şeyler, oyuncular arasında savaş durumunun eşleşmesi, kopan oyuncunun geri dönmesi ve ödüllerin doğru dağıtılması. Bunları her değişiklikten sonra dört gerçek oyuncuyla denemek mümkün değil.</p>
+          <h3>Karar</h3>
+          <p>Aynı bilgisayarda bir host ve üç istemciyi ayrı süreçler olarak çalıştırıp senaryoları otomatik oynatmak.</p>
+        </div>
+        <div>
+          <h3>Nasıl test ettik?</h3>
+          <ul class="clean">
+            <li><strong>14 Aralık:</strong> Bir host ve üç istemciyle yerel ağda savaş durumu, yeniden bağlanma ve ödüller kontrol edildi.</li>
+            <li><strong>15 Aralık:</strong> Dört süreçli yerel zor mod testinde Kale geçti. Batık Şehir’de test boss aşamasında kaldı.</li>
+          </ul>
+          <p class="note warn">Batık Şehir’deki boss aşaması henüz çözülmedi. Bu testler yerel süreçlerle yapıldı; gerçek oyuncularla kapalı test sıradaki hedef.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="autonomous" class="p-section">
+      <h2>Ruinstrike Autonomous</h2>
+      <div class="narrow">
+        <p>Claude Code ve Codex ile yürüyen geliştirmede işler tek sohbette kaybolmasın diye kurduğum altyapı. Görevleri, proje kararlarını, önceki denemeleri ve test kanıtlarını dosyalarda tutuyor. Sohbet kapansa bile kaldığı yerden devam edilebiliyor.</p>
+        <p><strong>Her gece 00.00’da gün raporu:</strong> Biten günde ne yapıldığı PDF rapor olarak hazırlanıp bana geliyor. Raporda oyunda ve otomasyonda neyin değiştiği, günün işleri ve sonuçları, alınan kararlar, beynin hataları ve dersleri, süren ve sıradaki işler ile yeni fikirler yer alıyor. İlk rapor 15 Aralık için çıktı.</p>
+        <p>Python standart kütüphanesi ve git ile çalışıyor; ek servis, veritabanı ya da ücretli API kullanmıyor.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Beyin ve işçiler: Fable yönetiyor, Opus uyguluyor</h3>
+      <div class="brain-grid">
+        <div class="brain-card">
+          <span class="brain-tag">Beyin</span>
+          <h4>Claude Fable</h4>
+          <ul class="clean">
+            <li>Sıradaki görevi seçiyor ve işçi için ayrıntılı bir iş tanımı yazıyor.</li>
+            <li>Dönen raporu kanıtla karşılaştırıyor: testleri kendisi yeniden çalıştırıyor, tutmayan işi geri gönderiyor.</li>
+            <li>Kararları ve proje durumunu kayıt dosyalarına işliyor.</li>
+          </ul>
+        </div>
+        <div class="brain-card">
+          <span class="brain-tag tag-work">İşçi</span>
+          <h4>Claude Opus oturumları</h4>
+          <ul class="clean">
+            <li>Kodu, 3D modelleri ve testleri uyguluyor.</li>
+            <li>Her işi ayrı bir dalda yapıp kanıtıyla birlikte rapor ediyor.</li>
+            <li>Kendi başarısız denemelerini başarısız yöntem kaydına yazıyor.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note self-improve">
+        <p><strong>16 Aralık itibarıyla kendi kendini geliştiriyor.</strong> Beyin, her iş kabul ya da reddedildiğinde kendine soruyor: iş tanımım eksik miydi, doğrulamam bir şeyi kaçırdı mı? Yanıt evetse dersi kendi ders dosyasına yazıyor ve kılavuzunu aynı kayıtta düzeltiyor. Aynı ders ikinci kez çıkarsa yeni bir kural yerine bir denetim adımı, şablon alanı ya da test ekliyor.</p>
+        <p class="small muted">Şimdiye kadar: 16 iş kaydı (11 kabul, 5 ret ya da geri gönderme) ve beynin kendi hatalarından çıkardığı 10 ders.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Bir karar nasıl göreve, uygulamaya, teste ve incelemeye dönüşüyor?</h3>
+      <p class="muted">Örnek: “Başarısız olmuş bir yöntem, adı değiştirilerek yeniden denenmesin.”</p>
+      <ol class="flow">
+        <li><b>Karar</b><span>Başarısız yöntemler tek bir kayıt dosyasında tutulacak. Motor, yeni bir denemeyi başlatmadan önce bu kayda bakacak.</span></li>
+        <li><b>Görev</b><span>Yöntemin yalnız adına değil, ne yaptığına bakan bir karşılaştırma yazılması kuyruğa görev olarak eklendi.</span></li>
+        <li><b>Uygulama</b><span>Her yöntemin bir imzası çıkarılıyor: komut, araç, parametreler, algoritma ve amaç. Sonuç üç türlü: aynı yöntem, değiştirilmiş hâl ya da farklı yöntem. Aynı yöntem yalnız yeni bir kanıtla, bir kez tekrar denenebiliyor.</span></li>
+        <li><b>Test</b><span>Pilot senaryosunda 5 tekrar denemesi engellendi (aynı komut, aynı algoritma ve parametre, açıklamasız değişiklik, tekrar beyan, aynı kök neden), 5 gerçekten farklı deneme geçti.</span></li>
+        <li><b>İnceleme</b><span>Kural daraltıldı: otomatik kayda geçen bir hata yalnız o görevi engelliyor. Bir yöntemi tüm projede yasaklamak için kaydın elle incelenmesi gerekiyor.</span></li>
+      </ol>
+      <div class="note">
+        <p><strong>Kayıttan gerçek bir örnek:</strong> Karakterleri iskelete bağlamak için denenen eski bir yöntem detayları siliyor ve zırh plakalarında bozulma yapıyordu. Kayda hata, ölçüm, kök neden ve önerilen alternatif yazıldı. Motor artık bu yöntemi farklı bir adla bile başlatmıyor; iş yeni üretim hattıyla sürüyor.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Doğrulanmış özellikler ve güncel durumları</h3>
+      <p class="muted small">Pilot test paketi 15 Aralık 2026’da çalıştırıldı: 31 senaryonun 31’i geçti. Her senaryo geçici, izole bir git deposunda koşuyor.</p>
+      <ul class="status-list">
+        <li><span class="st">Çalışıyor</span><span>Gece raporu: her gece 00.00’da biten günün raporu kendiliğinden PDF olarak hazırlanıyor.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Görev kuyruğu: bağımlılıklar, önceliklendirme, süre ve deneme sınırları. Sınırı aşan görev park edilip sıradakine geçiliyor.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Başarısız yöntem kaydı ve adı değişse de aynı yöntemi tanıma.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Kesintiden sonra devam: yarım iş karantinaya alınıyor, deneme hakkı düşmüyor.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Kritik işlerde onay: onaysız görev ve ona bağlı işler bekliyor.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Git kaydı ve geri alma: her iş ayrı dalda deneniyor, test geçmezse ana dala alınmıyor, hiçbir iş silinmiyor.</span></li>
+        <li><span class="st">Çalışıyor</span><span>Durdurma: durdurma dosyası konunca çalışan komut pilotta 0,7 saniyede durdu.</span></li>
+        <li><span class="st part">Kısmen</span><span>Sıcaklık ve GPU koruması: kurallar yapay sensör verisiyle test edildi. Gerçek sensör okunamıyorsa ağır işler başlatılmıyor.</span></li>
+        <li><span class="st part">Ölçülemiyor</span><span>Claude kullanım limiti dışarıdan ölçülemiyor. Raporda tahmin yerine “bilinmiyor” yazıyor.</span></li>
+      </ul>
+    </section>
+
+    <section id="sonraki" class="p-section">
+      <h2>Sonraki adım</h2>
+      <p>Bir zindanı girişten ganimet ve merkeze dönüşe kadar tamamlayıp dört gerçek oyuncuyla kapalı oynanış testine çıkmak.</p>
+      <p class="note warn">Tahmini zaman Ocak 2027; bu bir iç planlama tahmini, kesin tarih değil. Gerçek bir demo hazır olduğunda oynama bağlantısı bu sayfaya eklenecek.</p>
+      <div class="next-proj btns">
+        <a class="btn btn-ghost" href="/projeler/sinyalbot/">Sıradaki proje: Sinyalbot <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="lightbox" aria-label="Büyük görsel">
+  <button class="close" type="button" aria-label="Kapat"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-x"/></svg></button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Çağlar Arslan · <a href="https://github.com/c4glars" rel="noopener">GitHub</a></p>
+    <p><a href="/kaynaklar/">Kaynaklar ve lisanslar</a></p>
+  </div>
+</footer>
+</body>
+</html>

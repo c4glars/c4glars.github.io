@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruinstrike — co-op dungeon crawler RPG (in development) | Çağlar Arslan</title>
+<meta name="description" content="Ruinstrike: a third-person, 1–4 player co-op dungeon crawler RPG built with Godot 4.7. The development process and the Ruinstrike Autonomous task system.">
+<link rel="canonical" href="https://c4glars.github.io/en/projects/ruinstrike/">
+<link rel="alternate" hreflang="tr" href="https://c4glars.github.io/projeler/ruinstrike/">
+<link rel="alternate" hreflang="en" href="https://c4glars.github.io/en/projects/ruinstrike/">
+<link rel="alternate" hreflang="x-default" href="https://c4glars.github.io/projeler/ruinstrike/">
+<meta name="theme-color" content="#0c1628">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="c4glars.github.io">
+<meta property="og:title" content="Ruinstrike — a 1–4 player co-op dungeon crawler RPG">
+<meta property="og:description" content="In active development with Godot 4.7: dungeon prototypes, multiplayer tests and the Ruinstrike Autonomous system run with Claude Code + Codex.">
+<meta property="og:url" content="https://c4glars.github.io/en/projects/ruinstrike/">
+<meta property="og:image" content="https://c4glars.github.io/assets/img/og-ruinstrike.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css?v=8">
+<script src="/assets/js/js-on.js?v=8"></script>
+<script src="/assets/js/site.js?v=8" defer></script>
+</head>
+<body>
+<a class="skip" href="#icerik">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Çağlar Arslan, home page"><span class="mark" aria-hidden="true">ÇA</span><span class="brand-name">Çağlar Arslan</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-menu"/></svg></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="nav-list">
+        <li class="proj-group">
+          <button class="proj-toggle" type="button" aria-expanded="true" aria-controls="proj-links">My projects<svg class="icon chev" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-chev"/></svg></button>
+          <ul id="proj-links" class="proj-links">
+            <li><a class="pl pl-bg" href="/en/projects/bloomguard/">Bloomguard</a></li>
+            <li><a class="pl pl-rs" href="/en/projects/ruinstrike/" aria-current="page">Ruinstrike</a></li>
+            <li><a class="pl pl-sb" href="/en/projects/sinyalbot/">Sinyalbot</a></li>
+          </ul>
+        </li>
+        <li class="nav-how-li"><a class="nav-how" href="/en/#nasil">How I work</a></li>
+        <li class="nav-how-li"><a class="nav-how" href="/en/#hakkimda">About</a></li>
+      </ul>
+      <a class="lang-switch" href="/projeler/ruinstrike/" hreflang="tr" lang="tr" aria-label="Türkçe sürüm">TR</a>
+      <a class="nav-gh" href="https://github.com/c4glars" rel="noopener" aria-label="My GitHub profile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-github"/></svg><span>GitHub</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="icerik">
+  <div class="wrap">
+    <p class="crumbs"><a href="/en/">Home</a> / Projects / Ruinstrike</p>
+    <header class="p-hero banner" style="--c:var(--c-rs)">
+      <img class="banner-bg" src="/assets/img/cover-ruinstrike.webp" width="1200" height="750" alt="" aria-hidden="true" fetchpriority="high">
+      <span class="badge banner-badge">Development footage</span>
+      <div class="banner-glow" aria-hidden="true"></div>
+      <div class="tags"><span class="tag dev">Active development</span><span class="tag">Godot 4.7</span><span class="tag">Co-op 1–4</span><span class="tag">3D</span></div>
+      <h1>Ruinstrike</h1>
+      <p class="lead narrow">A third-person, 1–4 player co-op dungeon crawler RPG. Prepare in the hub, enter the dungeon, beat the boss, then return to the hub with loot to upgrade your gear.</p>
+      <dl class="facts">
+        <div><dt>Status</dt><dd>Prototype and infrastructure stage</dd></div>
+        <div><dt>Started</dt><dd>11 December 2026</dd></div>
+        <div><dt>Latest status log</dt><dd>15 December 2026 · 4 calendar days</dd></div>
+        <div class="fact-est"><dt>Estimated closed test</dt><dd>January 2027</dd></div>
+        <div class="fact-est"><dt>Estimated full release</dt><dd>2028</dd></div>
+      </dl>
+      <p class="est-note">Dates are rough estimates, not promises. Details in the <a href="#takvim">estimated timeline</a>.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#galeri">Screenshots</a></li><li><a href="#oynanis">Gameplay</a></li><li><a href="#yol">Roadmap</a></li><li><a href="#takvim">Estimated timeline</a></li><li><a href="#kapsam">Scope and 3D models</a></li><li><a href="#tarihce">Development history</a></li><li><a href="#rol">My role</a></li><li><a href="#autonomous">Ruinstrike Autonomous</a></li>
+      </ul>
+    </header>
+
+    <section id="galeri" class="p-section gal-top">
+      <div class="sec-head-row">
+        <h2>Screenshots</h2>
+        <p class="proto-note"><span class="badge proto">PROTOTYPE</span> All images on this page come from in-development prototypes. They will change in the final game.</p>
+      </div>
+      <div class="gallery feature">
+        <figure class="shot big">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-maden.webp" data-caption="PROTOTYPE · Dwarven Mines: rail switch and cave-in"><img src="/assets/img/rs-maden.webp" width="560" height="293" style="--ar:560/293" alt="Dwarven Mines prototype: a character among wooden scaffolds, a mine cart and lanterns" loading="lazy"></button>
+          <figcaption>Dwarven Mines: rail switch and cave-in</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-savas.webp" data-caption="PROTOTYPE · Combat prototype"><img src="/assets/img/rs-savas.webp" width="960" height="540" style="--ar:960/540" alt="A warrior in a stone dungeon, combat test against training dummies" loading="lazy"></button>
+          <figcaption>Combat prototype</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-lav.webp" data-caption="PROTOTYPE · Lava Fortress"><img src="/assets/img/rs-lav.webp" width="560" height="293" style="--ar:560/293" alt="Lava Fortress prototype: glowing lava cracks in the floor" loading="lazy"></button>
+          <figcaption>Lava Fortress</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-kristal.webp" data-caption="PROTOTYPE · Crystal Caverns"><img src="/assets/img/rs-kristal.webp" width="560" height="293" style="--ar:560/293" alt="Crystal Caverns prototype: purple stone floor and crystal pillars" loading="lazy"></button>
+          <figcaption>Crystal Caverns</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-boss.webp" data-caption="PROTOTYPE · Boss study: dragon"><img src="/assets/img/rs-boss.webp" width="1280" height="480" style="--ar:1280/480" alt="Previews of the dragon boss model in different poses" loading="lazy"></button>
+          <figcaption>Boss study: dragon</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-karakter.webp" data-caption="PROTOTYPE · Character and gear study"><img src="/assets/img/rs-karakter.webp" width="1280" height="400" style="--ar:1280/400" alt="Four gear and pose tests of the warrior character" loading="lazy"></button>
+          <figcaption>Character and gear study</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-modeller.webp" data-caption="PROTOTYPE · Environment and gear models"><img src="/assets/img/rs-modeller.webp" width="1400" height="1260" style="--ar:1400/1260" alt="A grid of environment and gear models such as barrels, chests, doors, weapons, shields and torches" loading="lazy"></button>
+          <figcaption>Environment and gear models</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-zindan.webp" data-caption="PROTOTYPE · Forgotten Castle dungeon"><img src="/assets/img/rs-zindan.webp" width="1280" height="720" style="--ar:1280/720" alt="A torch-lit stone dungeon room" loading="lazy"></button>
+          <figcaption>Forgotten Castle dungeon</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-merkez.webp" data-caption="PROTOTYPE · Main menu with the hub town behind it (in-game, 16 December)"><img src="/assets/img/rs-merkez.webp" width="1280" height="720" style="--ar:1280/720;object-position:left center" alt="Main menu: Play, Settings and Quit buttons on the left; behind them the hub town with a fountain square and market stalls" loading="lazy"></button>
+          <figcaption>Hub town and main menu</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-ekipman-ekrani.webp" data-caption="PROTOTYPE · Inventory and equipment screen (in-game, 16 December)"><img src="/assets/img/rs-ekipman-ekrani.webp" width="1280" height="720" style="--ar:1280/720" alt="Inventory window: class, level, gold, power stats and a list of King's Swords in five rarities" loading="lazy"></button>
+          <figcaption>Equipment screen</figcaption>
+        </figure>
+        <figure class="shot">
+          <span class="badge proto">PROTOTYPE</span>
+          <button type="button" data-full="/assets/img/rs-coop.webp" data-caption="PROTOTYPE · Four-player co-op combat HUD (in-game, 16 December)"><img src="/assets/img/rs-coop.webp" width="1280" height="720" style="--ar:1280/720" alt="Combat in a dungeon: three teammates' health bars at top left, the ability bar at the bottom, two skeleton warriors ahead" loading="lazy"></button>
+          <figcaption>Co-op combat HUD</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="amac" class="p-section">
+      <div class="two-col">
+        <div>
+          <h2>Goal and audience</h2>
+          <p>A co-op RPG for players who want short but packed dungeon runs with friends. Every run follows the same loop: prepare, enter the dungeon, beat the boss, return with loot and grow stronger.</p>
+        </div>
+        <div>
+          <h2>So far</h2>
+          <ul class="clean">
+            <li>Third-person camera, light and heavy attacks, block, dodge and stamina</li>
+            <li>Per the roadmap document: 10 playable dungeon prototypes, 6 classes, 18 specializations and 36 active abilities</li>
+            <li>Multiplayer tests on a local network with one host and three clients</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="oynanis" class="p-section">
+      <h2>How does it play?</h2>
+      <ol class="loop" aria-label="Game loop">
+        <li><b>Hub</b><span>Prepare gear, take quests, gather the team</span></li>
+        <li><b>Dungeon</b><span>Clear rooms, handle traps and the environment</span></li>
+        <li><b>Boss</b><span>Read attack patterns, counter-attack as a team</span></li>
+        <li><b>Loot</b><span>Personal loot: everyone gets their own share</span></li>
+        <li><b>Upgrade</b><span>Upgrade at the blacksmith, complete sets, return to the hub</span></li>
+      </ol>
+      <div class="play-grid">
+        <article class="play-card"><h3>Combat</h3><p>Light and heavy attacks, block, dodge and stamina. Every move costs stamina; a player who wastes it can't block. Dodging the boss's slam attack opens a short counter-attack window.</p></article>
+        <article class="play-card"><h3>Classes and abilities</h3><p>6 classes, 6 active abilities per class (36 in total), each with 3 upgrade tiers. There are 18 specialization paths; each unlocks a keystone ability at its 8th level.</p></article>
+        <article class="play-card"><h3>Equipment</h3><p>Blacksmith, gear sets, class-specific items and side-by-side item comparison. Quests and the character screen share the same menu layout.</p></article>
+        <article class="play-card"><h3>Co-op</h3><p>1–4 players. One player hosts the game. A disconnected player can rejoin in their own slot. A downed teammate is revived with the E key. Loot is personal.</p></article>
+        <article class="play-card"><h3>Dungeon mechanics</h3><p>Each dungeon has its own rule: tides, breath and air pockets in the Sunken City; rail switches, escort missions and cave-ins in the Dwarven Mines; wind, cover and cliffs in the Mountain Temple.</p></article>
+        <article class="play-card"><h3>Difficulty</h3><p>There are normal and hard modes today. In hard mode enemies have 1.2× health and deal 1.12× damage, and rewards are 1.6×; these multipliers are trial values. The target is four difficulty levels.</p></article>
+      </div>
+    </section>
+
+    <section id="yol" class="p-section">
+      <h2>Roadmap</h2>
+      <p class="muted">Development is split into 20 stages. Green marks stages that are done or in progress; yellow marks the remaining work.</p>
+      <ul class="road-legend" aria-hidden="true">
+        <li class="done">Done</li><li class="wip">In progress</li><li class="next">Next target</li><li class="todo">Remaining</li>
+      </ul>
+      <div class="road">
+        <svg class="road-svg" viewBox="0 0 1060 640" aria-hidden="true" focusable="false"><path class="rp done" d="M150,70 L340,70"/><path class="rp done" d="M340,70 L530,70"/><path class="rp done" d="M530,70 L720,70"/><path class="rp done" d="M720,70 L910,70"/><path class="rp done" d="M910,70 C1020,70 1020,220 910,220"/><path class="rp done" d="M910,220 L720,220"/><path class="rp done" d="M720,220 L530,220"/><path class="rp done" d="M530,220 L340,220"/><path class="rp todo" d="M340,220 L150,220"/><path class="rp todo" d="M150,220 C40,220 40,370 150,370"/><path class="rp todo" d="M150,370 L340,370"/><path class="rp todo" d="M340,370 L530,370"/><path class="rp todo" d="M530,370 L720,370"/><path class="rp todo" d="M720,370 L910,370"/><path class="rp todo" d="M910,370 C1020,370 1020,520 910,520"/><path class="rp todo" d="M910,520 L720,520"/><path class="rp todo" d="M720,520 L530,520"/><path class="rp todo" d="M530,520 L340,520"/><path class="rp todo" d="M340,520 L150,520"/><g class="rn done"><circle cx="150" cy="70" r="20"/><text class="num" x="150" y="76">1</text><text class="lab" x="150" y="112"><tspan x="150" dy="0">Setup, versioning</tspan><tspan x="150" dy="17">and test infra</tspan></text><text class="when" x="150" y="40">11 Dec</text></g><g class="rn done"><circle cx="340" cy="70" r="20"/><text class="num" x="340" y="76">2</text><text class="lab" x="340" y="112"><tspan x="340" dy="0">First playable</tspan><tspan x="340" dy="17">prototype: movement,</tspan><tspan x="340" dy="17">camera, combat</tspan></text><text class="when" x="340" y="40">13 Dec</text></g><g class="rn wip"><circle cx="530" cy="70" r="20"/><text class="num" x="530" y="76">3</text><text class="lab" x="530" y="112"><tspan x="530" dy="0">Multiplayer</tspan><tspan x="530" dy="17">base: host,</tspan><tspan x="530" dy="17">identity, saves</tspan></text></g><g class="rn wip"><circle cx="720" cy="70" r="20"/><text class="num" x="720" y="76">4</text><text class="lab" x="720" y="112"><tspan x="720" dy="0">Characters and</tspan><tspan x="720" dy="17">animation</tspan></text></g><g class="rn wip"><circle cx="910" cy="70" r="20"/><text class="num" x="910" y="76">5</text><text class="lab" x="910" y="112"><tspan x="910" dy="0">Combat and</tspan><tspan x="910" dy="17">abilities</tspan></text></g><g class="rn wip"><circle cx="910" cy="220" r="20"/><text class="num" x="910" y="226">6</text><text class="lab" x="910" y="262"><tspan x="910" dy="0">Gear and</tspan><tspan x="910" dy="17">inventory</tspan></text></g><g class="rn wip"><circle cx="720" cy="220" r="20"/><text class="num" x="720" y="226">7</text><text class="lab" x="720" y="262"><tspan x="720" dy="0">Modular dungeon</tspan><tspan x="720" dy="17">system</tspan></text></g><g class="rn wip"><circle cx="530" cy="220" r="20"/><text class="num" x="530" y="226">8</text><text class="lab" x="530" y="262"><tspan x="530" dy="0">Enemy</tspan><tspan x="530" dy="17">AI</tspan></text></g><g class="rn wip"><circle cx="340" cy="220" r="20"/><text class="num" x="340" y="226">9</text><text class="lab" x="340" y="262"><tspan x="340" dy="0">Boss system</tspan></text></g><g class="rn next"><g class="here"><circle cx="150" cy="220" r="30"/></g><circle cx="150" cy="220" r="20"/><text class="num" x="150" y="226">10</text><text class="lab" x="150" y="262"><tspan x="150" dy="0">Castle end to end +</tspan><tspan x="150" dy="17">closed test</tspan></text><text class="when" x="150" y="190">January 2027</text></g><g class="rn todo"><circle cx="150" cy="370" r="20"/><text class="num" x="150" y="376">11</text><text class="lab" x="150" y="412"><tspan x="150" dy="0">Lobby and social</tspan><tspan x="150" dy="17">systems</tspan></text></g><g class="rn todo"><circle cx="340" cy="370" r="20"/><text class="num" x="340" y="376">12</text><text class="lab" x="340" y="412"><tspan x="340" dy="0">Progression,</tspan><tspan x="340" dy="17">quests, economy</tspan></text></g><g class="rn todo"><circle cx="530" cy="370" r="20"/><text class="num" x="530" y="376">13</text><text class="lab" x="530" y="412"><tspan x="530" dy="0">Remaining dungeons</tspan><tspan x="530" dy="17">and content</tspan></text></g><g class="rn todo"><circle cx="720" cy="370" r="20"/><text class="num" x="720" y="376">14</text><text class="lab" x="720" y="412"><tspan x="720" dy="0">Final UI</tspan></text></g><g class="rn todo"><circle cx="910" cy="370" r="20"/><text class="num" x="910" y="376">15</text><text class="lab" x="910" y="412"><tspan x="910" dy="0">Audio, VFX and</tspan><tspan x="910" dy="17">visual polish</tspan></text></g><g class="rn todo"><circle cx="910" cy="520" r="20"/><text class="num" x="910" y="526">16</text><text class="lab" x="910" y="562"><tspan x="910" dy="0">Endgame, seasons</tspan><tspan x="910" dy="17">and events</tspan></text></g><g class="rn todo"><circle cx="720" cy="520" r="20"/><text class="num" x="720" y="526">17</text><text class="lab" x="720" y="562"><tspan x="720" dy="0">Security and</tspan><tspan x="720" dy="17">admin panel</tspan></text></g><g class="rn todo"><circle cx="530" cy="520" r="20"/><text class="num" x="530" y="526">18</text><text class="lab" x="530" y="562"><tspan x="530" dy="0">Optimization and</tspan><tspan x="530" dy="17">regression</tspan></text></g><g class="rn todo"><circle cx="340" cy="520" r="20"/><text class="num" x="340" y="526">19</text><text class="lab" x="340" y="562"><tspan x="340" dy="0">Alpha / Beta:</tspan><tspan x="340" dy="17">real player</tspan><tspan x="340" dy="17">testing</tspan></text></g><g class="rn todo"><circle cx="150" cy="520" r="20"/><text class="num" x="150" y="526">20</text><text class="lab" x="150" y="562"><tspan x="150" dy="0">Steam store</tspan><tspan x="150" dy="17">page and launch</tspan></text></g></svg>
+        <ol class="road-list">
+          <li class="done"><span class="rn-num">1</span><span class="rn-name">Setup, versioning and test infrastructure</span><span class="rn-st">Done · 11 Dec</span></li>
+          <li class="done"><span class="rn-num">2</span><span class="rn-name">First playable prototype: movement, camera, combat</span><span class="rn-st">Done · 13 Dec</span></li>
+          <li class="wip"><span class="rn-num">3</span><span class="rn-name">Multiplayer foundation: host, identity, saves</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">4</span><span class="rn-name">Characters and animation</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">5</span><span class="rn-name">Combat and abilities</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">6</span><span class="rn-name">Gear and inventory</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">7</span><span class="rn-name">Modular dungeon system</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">8</span><span class="rn-name">Enemy AI</span><span class="rn-st">In progress</span></li>
+          <li class="wip"><span class="rn-num">9</span><span class="rn-name">Boss system</span><span class="rn-st">In progress</span></li>
+          <li class="next"><span class="rn-num">10</span><span class="rn-name">Forgotten Castle end to end + 4-player closed test</span><span class="rn-st">Next target · January 2027</span></li>
+          <li class="todo"><span class="rn-num">11</span><span class="rn-name">Lobby and social systems</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">12</span><span class="rn-name">Progression, quests, economy</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">13</span><span class="rn-name">Remaining dungeons and content</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">14</span><span class="rn-name">Final UI</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">15</span><span class="rn-name">Audio, VFX and visual polish</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">16</span><span class="rn-name">Endgame, seasons and events</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">17</span><span class="rn-name">Security and admin panel</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">18</span><span class="rn-name">Optimization and regression</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">19</span><span class="rn-name">Alpha / Beta: real player testing</span><span class="rn-st">Remaining</span></li>
+          <li class="todo"><span class="rn-num">20</span><span class="rn-name">Steam store page and launch</span><span class="rn-st">Remaining</span></li>
+        </ol>
+      </div>
+      <p class="muted small">Stages overlap: combat, gear and dungeon systems are being developed at the same time. The stage list comes from the project's development-order document.</p>
+    </section>
+
+    <section id="takvim" class="p-section">
+      <h2>Estimated timeline</h2>
+      <ol class="est-list">
+        <li class="near"><span class="est-when">January 2027</span><b>Closed playtest</b><span>The Forgotten Castle from start to finish: entry, boss, loot and return to the hub. With four real players. Internal planning estimate: 2–4 weeks.</span></li>
+        <li><span class="est-when">Mid-2027</span><b>Steam demo</b><span>A few dungeons, visuals close to the final models, multiplayer over Steam.</span></li>
+        <li><span class="est-when">Late 2027 – mid-2028</span><b>Early access</b><span>The first 15 dungeons, the hub town, progression and economy.</span></li>
+        <li><span class="est-when">2028</span><b>Full release</b><span>25 main dungeons, secret dungeons, raids and endgame modes.</span></li>
+      </ol>
+      <p class="note warn">These are rough estimates, not promised dates. Only the closed-test estimate is based on an internal plan. The others are derived from the documented scope (25 dungeons, 3,500+ 3D assets). They will be updated as production speed is measured.</p>
+    </section>
+
+    <section id="kapsam" class="p-section">
+      <h2>Scope: how much content is needed?</h2>
+      <p class="muted">Target numbers for the planned full game and where things stand today. Especially for 3D models, we're at the very beginning.</p>
+      <div class="kstats">
+          <div class="kstat"><b>25</b><span class="kl">main dungeons</span><span class="cur">10 are playable prototypes</span><div class="bar" role="img" aria-label="40% complete"><span style="width:40%"></span></div></div>
+          <div class="kstat"><b>10</b><span class="kl">secret / extra dungeons</span><span class="cur">none yet</span><div class="bar" role="img" aria-label="0% complete"><span style="width:1.5%"></span></div></div>
+          <div class="kstat"><b>5</b><span class="kl">raids</span><span class="cur">none yet</span><div class="bar" role="img" aria-label="0% complete"><span style="width:1.5%"></span></div></div>
+          <div class="kstat"><b>40</b><span class="kl">final bosses</span><span class="cur">target</span></div>
+          <div class="kstat"><b>80</b><span class="kl">minibosses</span><span class="cur">target</span></div>
+          <div class="kstat"><b>300+</b><span class="kl">normal and elite monsters</span><span class="cur">target</span></div>
+          <div class="kstat"><b>350+</b><span class="kl">weapons</span><span class="cur">target</span></div>
+          <div class="kstat"><b>100+</b><span class="kl">armor sets</span><span class="cur">target</span></div>
+          <div class="kstat"><b>3.500+</b><span class="kl">unique 3D assets</span><span class="cur">62 model files in the game folder today</span><div class="bar" role="img" aria-label="1.8% complete"><span style="width:1.8%"></span></div><small>Color and LOD variants aren't counted separately. Some of the 62 files are candidate and temporary models.</small></div>
+          <div class="kstat"><b>6 / 18</b><span class="kl">classes / specializations</span><span class="cur">framework ready, 36 active abilities</span><div class="bar" role="img" aria-label="100% complete"><span style="width:100%"></span></div></div>
+          <div class="kstat"><b>1 + 3</b><span class="kl">main hub + cities</span><span class="cur">target</span></div>
+          <div class="kstat"><b>4</b><span class="kl">difficulty levels</span><span class="cur">2 exist today: normal and hard</span><div class="bar" role="img" aria-label="50% complete"><span style="width:50%"></span></div></div>
+      </div>
+      <p class="muted small">There's a total cap of 100 dollars for outside modeling services over the whole project; free and local tools come first. Target hardware: Radeon RX 7600 (8 GB) and 16 GB RAM.</p>
+    </section>
+
+    <section id="tarihce" class="p-section">
+      <h2>Development history</h2>
+      <p class="muted">4 calendar days passed from the initial setup to the 15 December status log. This covers the first prototype and infrastructure stage.</p>
+      <ol class="timeline">
+        <li><time datetime="2026-12-11">11 December 2026</time><p>The Godot project and technical foundation were set up.</p></li>
+        <li><span class="when">First prototype</span><p>Third-person camera, light and heavy attacks, block, dodge, stamina and the first dungeon loop were built.</p></li>
+        <li><time datetime="2026-12-14">14 December</time><p>10 playable dungeon prototypes, 6 classes and 18 specializations were documented in the roadmap. Combat state, reconnection and rewards were checked on a local network with one host and three clients.</p></li>
+        <li><time datetime="2026-12-15">15 December</time><p>Work continued on new dungeons, the combat HUD moved to a shared theme and a character production pipeline was tried. In a four-process local hard-mode test, the Castle passed. In the Sunken City, the test stopped at the boss stage.</p></li>
+        <li class="now"><span class="when">Current stage</span><p>Dungeon prototypes, character and gear production, combat HUD and multiplayer tests.</p></li>
+        <li class="next"><span class="when">Next target</span><p>Finish one dungeon from entry to loot and return to the hub, then run a closed playtest with four real players.</p></li>
+      </ol>
+    </section>
+
+    <section id="rol" class="p-section">
+      <h2>My role and how I use AI tools</h2>
+      <div class="two-col">
+        <div>
+          <h3>Me</h3>
+          <ul class="clean">
+            <li>I set the game's direction, art style and priorities.</li>
+            <li>I approve critical decisions. Work that needs approval doesn't move forward until I approve it.</li>
+            <li>I review new prototypes and test reports.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Claude Code and Codex</h3>
+          <ul class="clean">
+            <li>Implement the code, the tests and the character production pipeline.</li>
+            <li>Run multiplayer scenarios with several local processes and report the results.</li>
+            <li>Log every task through the <a href="#autonomous">Ruinstrike Autonomous</a> system described below.</li>
+            <li>Since 15 December the split is: Claude Fable is the project brain, Claude Opus sessions are the workers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="hikaye" class="p-section">
+      <h2>A concrete topic: running a four-player test on one computer</h2>
+      <div class="two-col">
+        <div>
+          <h3>Problem</h3>
+          <p>In a co-op game, the things that break most easily are keeping combat state in sync between players, letting a disconnected player rejoin and handing out rewards correctly. Testing these with four real players after every change isn't possible.</p>
+          <h3>Decision</h3>
+          <p>Run one host and three clients as separate processes on the same computer and play the scenarios automatically.</p>
+        </div>
+        <div>
+          <h3>How we tested it</h3>
+          <ul class="clean">
+            <li><strong>14 December:</strong> Combat state, reconnection and rewards were checked on a local network with one host and three clients.</li>
+            <li><strong>15 December:</strong> In a four-process local hard-mode test, the Castle passed. In the Sunken City, the test stopped at the boss stage.</li>
+          </ul>
+          <p class="note warn">The boss stage in the Sunken City isn't solved yet. These tests used local processes; a closed test with real players is the next target.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="autonomous" class="p-section">
+      <h2>Ruinstrike Autonomous</h2>
+      <div class="narrow">
+        <p>A system I set up so that work done with Claude Code and Codex doesn't get lost inside a single chat. It keeps tasks, project decisions, earlier attempts and test evidence in files, so work can resume where it left off even after a chat closes.</p>
+        <p><strong>A daily report every night at 00:00:</strong> What was done that day is compiled into a PDF report and sent to me. It covers what changed in the game and in the automation, the day's jobs and their results, decisions made, the brain's mistakes and lessons, work in progress and up next, and new ideas. The first report was produced for 15 December.</p>
+        <p>It runs on the Python standard library and git; no extra services, databases or paid APIs.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Brain and workers: Fable manages, Opus builds</h3>
+      <div class="brain-grid">
+        <div class="brain-card">
+          <span class="brain-tag">Brain</span>
+          <h4>Claude Fable</h4>
+          <ul class="clean">
+            <li>Picks the next task and writes a detailed brief for the worker.</li>
+            <li>Checks the returned report against evidence: reruns the tests itself and sends back work that doesn't hold up.</li>
+            <li>Records decisions and project status in the log files.</li>
+          </ul>
+        </div>
+        <div class="brain-card">
+          <span class="brain-tag tag-work">Worker</span>
+          <h4>Claude Opus sessions</h4>
+          <ul class="clean">
+            <li>Build the code, 3D models and tests.</li>
+            <li>Do each job on its own branch and report back with evidence.</li>
+            <li>Log their own failed attempts in the failed-methods record.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note self-improve">
+        <p><strong>As of 16 December it improves itself.</strong> Whenever a job is accepted or rejected, the brain asks itself: was my brief incomplete, did my verification miss something? If so, it writes the lesson into its own lessons file and fixes its playbook in the same commit. If the same lesson comes up twice, it adds a check step, a template field or a test instead of another rule.</p>
+        <p class="small muted">So far: 16 job records (11 accepted, 5 rejected or sent back) and 10 lessons the brain drew from its own mistakes.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">How does a decision become a task, an implementation, a test and a review?</h3>
+      <p class="muted">Example: “A method that has already failed must not be retried under a new name.”</p>
+      <ol class="flow">
+        <li><b>Decision</b><span>Failed methods will be kept in a single log file. Before starting a new attempt, the engine checks this log.</span></li>
+        <li><b>Task</b><span>Writing a comparison that looks at what a method does, not just its name, was added to the queue as a task.</span></li>
+        <li><b>Implementation</b><span>A signature is extracted for each method: command, tool, parameters, algorithm and goal. There are three outcomes: same method, modified version or different method. The same method may be retried only once, and only with new evidence.</span></li>
+        <li><b>Test</b><span>In the pilot scenario, 5 repeat attempts were blocked (same command, same algorithm and parameters, unexplained change, repeated claim, same root cause) and 5 genuinely different attempts passed.</span></li>
+        <li><b>Review</b><span>The rule was narrowed: an automatically logged failure blocks only that task. Banning a method across the whole project requires a manual review of the log entry.</span></li>
+      </ol>
+      <div class="note">
+        <p><strong>A real example from the log:</strong> An old method tried for binding characters to a skeleton was deleting details and distorting armor plates. The failure, measurements, root cause and a suggested alternative were written to the log. The engine no longer starts this method even under a different name; the work continues with a new production pipeline.</p>
+      </div>
+
+      <h3 style="margin-top:1.75rem">Verified features and their current status</h3>
+      <p class="muted small">The pilot test suite was run on 15 December 2026: 31 of 31 scenarios passed. Each scenario runs in a temporary, isolated git repository.</p>
+      <ul class="status-list">
+        <li><span class="st">Running</span><span>Nightly report: every night at 00:00 a PDF report of the day that just ended is produced automatically.</span></li>
+        <li><span class="st">Running</span><span>Task queue: dependencies, prioritization, time and attempt limits. A task that exceeds its limit is parked and the next one starts.</span></li>
+        <li><span class="st">Running</span><span>Failed-method log, and recognizing the same method even under a new name.</span></li>
+        <li><span class="st">Running</span><span>Resuming after an interruption: half-finished work is quarantined and the attempt isn't counted.</span></li>
+        <li><span class="st">Running</span><span>Approval for critical work: an unapproved task and the work that depends on it wait.</span></li>
+        <li><span class="st">Running</span><span>Git history and rollback: every task is tried on its own branch, nothing is merged to the main branch unless tests pass, and no work is deleted.</span></li>
+        <li><span class="st">Running</span><span>Stopping: when a stop file is placed, the running command stopped within 0.7 seconds in the pilot.</span></li>
+        <li><span class="st part">Partial</span><span>Temperature and GPU protection: the rules were tested with simulated sensor data. If a real sensor can't be read, heavy jobs are not started.</span></li>
+        <li><span class="st part">Not measurable</span><span>Claude's usage limit can't be measured from outside. The report says “unknown” instead of guessing.</span></li>
+      </ul>
+    </section>
+
+    <section id="sonraki" class="p-section">
+      <h2>Next step</h2>
+      <p>Finish one dungeon from entry to loot and return to the hub, then run a closed playtest with four real players.</p>
+      <p class="note warn">Estimated for January 2027; this is an internal planning estimate, not a firm date. A play link will be added to this page once a real demo is ready.</p>
+      <div class="next-proj btns">
+        <a class="btn btn-ghost" href="/en/projects/sinyalbot/">Next project: Sinyalbot <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="lightbox" aria-label="Large image">
+  <button class="close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-x"/></svg></button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 Çağlar Arslan · <a href="https://github.com/c4glars" rel="noopener">GitHub</a></p>
+    <p><a href="/en/resources/">Credits and licenses</a></p>
+  </div>
+</footer>
+</body>
+</html>
