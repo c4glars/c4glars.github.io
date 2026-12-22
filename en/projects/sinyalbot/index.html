@@ -14,29 +14,29 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="c4glars.github.io">
 <meta property="og:title" content="Sinyalbot — a BIST + NASDAQ Telegram signal tool">
-<meta property="og:description" content="Rules tested on historical data make the BUY and SELL calls. Charted Telegram alerts, a next-morning opening check and position tracking.">
+<meta property="og:description" content="Rules tested on historical data make the BUY and SELL calls. Charted Telegram alerts, a next-morning opening check and position tracking. It never places orders; not investment advice.">
 <meta property="og:url" content="https://c4glars.github.io/en/projects/sinyalbot/">
-<meta property="og:image" content="https://c4glars.github.io/assets/img/og-sinyalbot.png?v=2">
+<meta property="og:image" content="https://c4glars.github.io/assets/img/og-sinyalbot-en.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=8">
-<script src="/assets/js/js-on.js?v=8"></script>
-<script src="/assets/js/site.js?v=8" defer></script>
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="stylesheet" href="/assets/css/site.css?v=9">
+<script src="/assets/js/js-on.js?v=9"></script>
+<script src="/assets/js/site.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#icerik">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/en/" aria-label="Çağlar Arslan, home page"><span class="mark" aria-hidden="true">ÇA</span><span class="brand-name">Çağlar Arslan</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-menu"/></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-menu"/></svg></button>
     <nav id="site-nav" class="site-nav" aria-label="Main menu">
       <ul class="nav-list">
         <li class="proj-group">
-          <button class="proj-toggle" type="button" aria-expanded="true" aria-controls="proj-links">My projects<svg class="icon chev" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-chev"/></svg></button>
+          <button class="proj-toggle" type="button" aria-expanded="true" aria-controls="proj-links">My projects<svg class="icon chev" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-chev"/></svg></button>
           <ul id="proj-links" class="proj-links">
             <li><a class="pl pl-bg" href="/en/projects/bloomguard/">Bloomguard</a></li>
-            <li><a class="pl pl-rs" href="/en/projects/ruinstrike/">Ruinstrike</a></li>
             <li><a class="pl pl-sb" href="/en/projects/sinyalbot/" aria-current="page">Sinyalbot</a></li>
           </ul>
         </li>
@@ -44,7 +44,7 @@
         <li class="nav-how-li"><a class="nav-how" href="/en/#hakkimda">About</a></li>
       </ul>
       <a class="lang-switch" href="/projeler/sinyalbot/" hreflang="tr" lang="tr" aria-label="Türkçe sürüm">TR</a>
-      <a class="nav-gh" href="https://github.com/c4glars" rel="noopener" aria-label="My GitHub profile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-github"/></svg><span>GitHub</span></a>
+      <a class="nav-gh" href="https://github.com/c4glars" rel="noopener" aria-label="My GitHub profile"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-github"/></svg><span>GitHub</span></a>
     </nav>
   </div>
 </header>
@@ -53,36 +53,36 @@
   <div class="wrap">
     <p class="crumbs"><a href="/en/">Home</a> / Projects / Sinyalbot</p>
     <header class="p-hero banner" style="--c:var(--c-sb)">
-      <img class="banner-bg" src="/assets/img/cover-sinyalbot.webp?v=2" width="1200" height="750" alt="" aria-hidden="true" fetchpriority="high">
-      <div class="banner-glow" aria-hidden="true"></div>
+      <img class="banner-bg vt-sb" src="/assets/img/cover-sinyalbot.webp?v=2" width="1200" height="750" alt="" aria-hidden="true" fetchpriority="high">
       <div class="tags"><span class="tag live">Running</span><span class="tag">Python</span><span class="tag">Telegram</span><span class="tag">Non-game</span></div>
       <h1>Sinyalbot</h1>
-      <p class="lead narrow">A personal Python and Telegram tool that watches BIST and NASDAQ data. After every market close it scans the data, and when a stock matches technical-analysis rules tested on historical data, it sends a charted <strong>BUY (AL) signal</strong> and then tracks the position; at the stop-loss or when the holding period runs out, it sends a <strong>SELL (SAT) warning</strong> to exit.</p>
+      <p class="lead narrow">A personal Python and Telegram tool that watches Borsa Istanbul (BIST) and NASDAQ data. After every market close it scans the data, and when a stock matches technical-analysis rules tested on historical data, it sends a charted <strong>BUY (AL) signal</strong> and then tracks the position; at the stop-loss or when the holding period runs out, it sends a <strong>SELL (SAT) warning</strong> to exit.</p>
       <p class="note warn narrow">It never places buy or sell orders. Built for personal use; this is not investment advice.</p>
       <div class="btns">
-        <a class="btn btn-ghost" href="https://github.com/c4glars/sinyalbot" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-github"/></svg>GitHub showcase</a>
+        <a class="btn btn-ghost" href="https://github.com/c4glars/sinyalbot" rel="noopener"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-github"/></svg>GitHub showcase</a>
       </div>
       <dl class="facts">
-        <div><dt>Status</dt><dd>Working version documented</dd></div>
+        <div><dt>Status</dt><dd>BIST and NASDAQ bots are running</dd></div>
         <div><dt>Started</dt><dd>5 December 2026</dd></div>
-        <div><dt>First working version</dt><dd>5–6 December · 2 calendar days</dd></div>
-        <div><dt>Latest update</dt><dd>15 December 2026 · 308 tests</dd></div>
+        <div><dt>First working version</dt><dd>5–6 December, 2 calendar days</dd></div>
+        <div><dt>Latest update</dt><dd>15 December 2026</dd></div>
       </dl>
-      <ul class="toc" aria-label="On this page">
-        <li><a href="#ornek">Inside the app</a></li><li><a href="#galeri">Screenshots</a></li><li><a href="#amac">Goal</a></li><li><a href="#tarihce">Development history</a></li><li><a href="#rol">My role</a></li><li><a href="#hikaye">Decision</a></li><li><a href="#sonraki">Next step</a></li>
-      </ul>
     </header>
+
+    <nav class="toc-bar" aria-label="On this page">
+      <ul class="toc"><li><a href="#ornek">Inside the app</a></li><li><a href="#galeri">Screenshots</a></li><li><a href="#amac">Goal</a></li><li><a href="#tarihce">Development history</a></li><li><a href="#rol">My role</a></li><li><a href="#hikaye">Decision</a></li><li><a href="#sonraki">Next step</a></li></ul>
+    </nav>
 
     <section id="ornek" class="p-section gal-top">
       <h2>Inside the app: commands and messages</h2>
-      <p class="note">This chat is a replay of real historical Borsa Istanbul data (RGYAS, August–September 2026). The messages are in Turkish, exactly as the bot sends them, and were generated by the bot's current code; this is not a live trade. The /saat reply under “Bugün” (Today) was generated for 16 December, 14:05.</p>
+      <p class="note">This chat is a replay of real historical Borsa Istanbul data (RGYAS, August–September 2026). The messages are in Turkish, exactly as the bot sends them, and were generated by the bot's current code; this is not a live trade. The /saat and /yardim replies were generated for 16 December 2026, 14:05.</p>
       <div class="media-row tg-row">
         <div class="tg" translate="no" role="group" aria-label="Telegram chat view: Sinyalbot messages">
           <div class="tg-top"><span class="tg-ava" aria-hidden="true">SB</span><div><b>Sinyalbot · BIST</b><small>bot</small></div></div>
           <div class="tg-pin" aria-hidden="true">📌 <span><b>Sabitlenmiş mesaj</b>🚨🚨 AL SİNYALİ 🚨🚨 RGYAS — GİR</span></div>
-          <div class="tg-body">
+          <div class="tg-body" lang="tr">
             <div class="tg-day">14 Ağustos 2026</div>
-            <div class="tg-msg in photo"><div class="tg-b"><img src="/assets/img/sb-grafik.webp" width="1200" height="800" alt="RGYAS günlük grafik: kırılım seviyesi, zarar kes çizgisi ve hareketli ortalamalar" loading="lazy"><span class="tg-band">🚨🚨 <b>AL SİNYALİ</b> 🚨🚨</span>🟡 <b>RGYAS — GİR</b>
+            <div class="tg-msg in photo"><div class="tg-b"><img src="/assets/img/sb-grafik.webp" width="1200" height="800" lang="en" alt="RGYAS daily chart: breakout level, stop-loss line and moving averages" loading="lazy"><span class="tg-band">🚨🚨 <b>AL SİNYALİ</b> 🚨🚨</span>🟡 <b>RGYAS — GİR</b>
 <i>Sıkışma kırılımı</i>
 
 <b>Ne oldu?</b>
@@ -99,21 +99,29 @@ Hisse bir süredir giderek daralan bir aralıkta sıkıştı ve bugün 199,56 �
             <div class="tg-msg in"><div class="tg-b">📋 <b>RGYAS · ayrıntı</b> (dokun, açılır)<details class="tg-q"><summary>Ayrıntıyı göster</summary>Piyasa filtresi: 🟢 yeşil · XU100 200 günlüğün %8 üstünde
 Çıkış kuralları: fiyat 187,76 ₺ altına inerse; kârdayken 50 günlük ortalamanın altında kapanırsa; 60 işlem günü dolunca. Hepsini /aldim ile kaydettiğin pozisyonda bot izler.
 Ayrıntı (endekse göre): 5 gün ort. +%2,3 · 60 gün ort. +%13,6 · stoplu işlem ort. +%13,2 · pozitif yıl 5/7
-Kural sabit: canlı sonuçlara göre kendiliğinden değişmez. /karne ile isabeti izle.</details><span class="tg-t">18:30</span></div></div>
+Kural sabit: canlı sonuçlara göre kendiliğinden değişmez. /karne ile isabeti izle.</details>
+
+<i>Kişisel kullanım için; yatırım tavsiyesi değildir.</i><span class="tg-t">18:30</span></div></div>
             <div class="tg-day">17 Ağustos 2026</div>
             <div class="tg-msg in"><div class="tg-b">🔔 <b>BIST seansı açıldı</b> · 17.08
 
 <b>Dünkü AL sinyalleri</b>
-✅ <b>RGYAS</b>: 201,67 ₺ açıldı, stop 187,76 ₺'ın üstünde → plan geçerli, alınabilir.<span class="tg-t">10:20</span></div></div>
+✅ <b>RGYAS</b>: 201,67 ₺ açıldı, stop 187,76 ₺'ın üstünde → plan geçerli, alınabilir.
+
+<i>Kişisel kullanım için; yatırım tavsiyesi değildir.</i><span class="tg-t">10:20</span></div></div>
             <div class="tg-day">7 Eylül 2026</div>
             <div class="tg-msg in"><div class="tg-b"><span class="tg-band sat">🚨🚨 <b>SAT UYARISI</b> 🚨🚨</span>🔴 <b>ÇIK: RGYAS</b>
 Neden: stop 187,76 ₺ seviyesine indi
-Giriş 201,67 ₺ · son 188,72 ₺ · getiri -6,4%<span class="tg-t">18:30</span></div></div>
-            <div class="tg-day">Bugün</div>
+Giriş 201,67 ₺ · son 188,72 ₺ · getiri -6,4%
+
+<i>Kişisel kullanım için; yatırım tavsiyesi değildir.</i><span class="tg-t">18:30</span></div></div>
+            <div class="tg-day">16 Aralık 2026</div>
             <div class="tg-msg out"><div class="tg-b"><span class="tg-cmd">/saat</span><span class="tg-t">14:05 ✓✓</span></div></div>
             <div class="tg-msg in"><div class="tg-b">🕐 <b>BIST seans saatleri</b>
 🟢 Şu an AÇIK · kapanışa 3 sa 55 dk
-Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
+Bugün (Çar 16.12): 10:00–18:00
+
+<i>Kişisel kullanım için; yatırım tavsiyesi değildir.</i><span class="tg-t">14:05</span></div></div>
             <div class="tg-msg out"><div class="tg-b"><span class="tg-cmd">/yardim</span><span class="tg-t">14:06 ✓✓</span></div></div>
             <div class="tg-msg in"><div class="tg-b">Komutlar:
 <span class="tg-cmd">/bugun</span> — bülteni şimdi gönder
@@ -131,15 +139,17 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
 <span class="tg-cmd">/sattim</span> — KOD FİYAT: pozisyonu kapat
 <span class="tg-cmd">/pozisyonlar</span> — açık pozisyonlar
 <span class="tg-cmd">/yardim</span> — komut listesi
-<span class="tg-cmd">/start</span> — komut listesi<span class="tg-t">14:06</span></div></div>
+<span class="tg-cmd">/start</span> — komut listesi
+
+<i>Kişisel kullanım için; yatırım tavsiyesi değildir.</i><span class="tg-t">14:06</span></div></div>
           </div>
         </div>
         <div>
           <h3>The journey of one signal</h3>
           <ol class="clean steps-sb">
             <li><strong>Closing scan (18:30):</strong> The bot scans BIST 100 stocks. For RGYAS, which matches the squeeze-breakout rule, it sends a charted BUY signal. The message arrives with sound and is pinned to the top of the chat.</li>
-            <li><strong>“Ne oldu?” and “Ne yapmalı?” (What happened? What to do?)</strong> The analysis in plain words: which resistance broke, when to buy, below which price not to buy, where the stop-loss is and how many days to hold at most.</li>
-            <li><strong>This rule in the past:</strong> The rule was tested on 44 historical cases. The details sit in a collapsible section.</li>
+            <li><strong><span lang="tr">“Ne oldu?”</span> and <span lang="tr">“Ne yapmalı?”</span> (What happened? What to do?)</strong> The analysis in plain words: which resistance broke, when to buy, below which price not to buy, where the stop-loss is and how many days to hold at most.</li>
+            <li><strong>This rule in the past:</strong> The rule was tested on 44 historical cases. The sample is small, a few big wins lift the average, and the rule trailed the index in 2023 and 2024. Past results do not predict the future.</li>
             <li><strong>Opening check (10:20):</strong> Is the next trading day's opening price above the stop? If so, “plan valid”; if not, “do NOT buy”.</li>
             <li><strong>Exit:</strong> When the price falls to the stop-loss: a SELL warning and the result. This example closed at −6.4%. It was chosen because it shows the full flow, not because it made money.</li>
           </ol>
@@ -158,8 +168,8 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
           <figcaption>The flow of one signal: chart, BUY message, opening check (historical data)</figcaption>
         </figure>
         <figure class="shot">
-          <button type="button" data-full="/assets/img/sb-panel.webp" data-caption="Desktop control panel: NASDAQ and BIST bots"><img src="/assets/img/sb-panel.webp" width="1031" height="738" style="--ar:1031/738" alt="Desktop control panel: on/off switches and recent logs for NASDAQ and BIST" loading="lazy"></button>
-          <figcaption>Desktop control panel</figcaption>
+          <button type="button" data-full="/assets/img/sb-panel.webp" data-caption="Desktop control panel, 6 December version, Turkish interface (the Claude box was removed on 15 December)"><img src="/assets/img/sb-panel.webp" width="1031" height="738" style="--ar:1031/738" alt="Desktop control panel: on/off switches and recent logs for NASDAQ and BIST" loading="lazy"></button>
+          <figcaption>Desktop control panel, 6 December version, Turkish interface (the Claude box was removed on 15 December)</figcaption>
         </figure>
       </div>
     </section>
@@ -188,10 +198,10 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
       <p class="muted">The first working version was built between 5 and 6 December, over two calendar days. Follow-up updates came on 11 and 15 December.</p>
       <ol class="timeline">
         <li><time datetime="2026-12-05">5 December 2026</time><p>The shared Python foundation, the NASDAQ data feed, Telegram alerts and the desktop control panel were built.</p></li>
-        <li><time datetime="2026-12-06">6 December</time><p>BIST and KAP support were added. Past signals were replayed to check the alert, the chart and the follow-up flow together. The GitHub showcase was published.</p></li>
-        <li><time datetime="2026-12-11">11 December</time><p>Catching up on missed scans, showing session hours and highlighting important alerts were added. 313 automated tests were reported for this update.</p></li>
+        <li><time datetime="2026-12-06">6 December</time><p>BIST and KAP (Turkey’s public disclosure platform) support were added. Past signals were replayed to check the alert, the chart and the follow-up flow together. The GitHub showcase was published.</p></li>
+        <li><time datetime="2026-12-11">11 December</time><p>Catching up on missed scans, showing session hours and highlighting important alerts were added. This update had 313 automated tests.</p></li>
         <li><time datetime="2026-12-15">15 December</time><p>Scans moved to right after the close (BIST 18:30, NASDAQ 16:15 New York time). An opening check and the /sinyaller command, which lists the last 3 months of BUY signals, were added. The Claude commentary layer was removed; the bot's own code now writes every message. If the Telegram connection drops, a message is retried twice.</p></li>
-        <li class="now"><time datetime="2026-12-16">Today, 16 December</time><p>Two bots (BIST and NASDAQ) are running. All 308 automated tests were re-run today and passed. No date has been announced for a new version.</p></li>
+        <li class="now"><time datetime="2026-12-22">22 December</time><p>Two bots (BIST and NASDAQ) are running. All 308 automated tests were re-run on 22 December and passed.</p></li>
       </ol>
     </section>
 
@@ -202,8 +212,8 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
           <h3>Me</h3>
           <ul class="clean">
             <li>Decided what the bot will and won't do: no orders, and signals stay rare.</li>
-            <li>Chose which rules to use based on the test results.</li>
-            <li>Reworked the wording and layout of the alerts until they were easy to read.</li>
+            <li>Set the priorities: market news, fresh data, readable charts, rare signals.</li>
+            <li>Sent unclear alerts back for rewriting until they were easy to read.</li>
           </ul>
         </div>
         <div>
@@ -211,7 +221,7 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
           <ul class="clean">
             <li>Ran the design, the plan and the test-first implementation.</li>
             <li>Tested end to end by replaying past signals from start to finish with the bot's own code.</li>
-            <li>Fixed timing issues and removed the commentary layer on 15 December; today the bot runs entirely on rules.</li>
+            <li>Fixed timing issues and removed the commentary layer on 15 December; since then the bot has run entirely on rules.</li>
           </ul>
         </div>
       </div>
@@ -225,9 +235,9 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
           <p>If a language model made the signal decision, it could give different answers to the same data on different days, and testing the reason behind a decision would get harder. If the model answered late or ran out of usage, the alerts could stop too.</p>
           <h3>Decision</h3>
           <ul class="clean">
-            <li><strong>The program's rules produce the BUY and SELL decisions.</strong> Only rules tested on historical data are used; a rule that failed testing (news breakout on BIST) never sends a signal.</li>
+            <li><strong>The program's rules produce the BUY and SELL decisions.</strong> Three rules were tested separately on two exchanges. News breakout failed on both and squeeze breakout failed on NASDAQ, so those never send a signal.</li>
             <li>In the first version, Claude explained each signal's context in plain language in a separate message; it couldn't change the signal.</li>
-            <li><strong>On 15 December this commentary layer was removed entirely.</strong> The bot's own code now writes the “Ne oldu?” (What happened?) and “Ne yapmalı?” (What to do?) explanations.</li>
+            <li><strong>On 15 December this commentary layer was removed entirely.</strong> The bot's own code now writes the <span lang="tr">“Ne oldu?”</span> (What happened?) and <span lang="tr">“Ne yapmalı?”</span> (What to do?) explanations.</li>
           </ul>
         </div>
         <div>
@@ -241,24 +251,24 @@ Bugün (Çar 16.12): 10:00–18:00<span class="tg-t">14:05</span></div></div>
 
     <section id="sonraki" class="p-section">
       <h2>Next step</h2>
-      <p>The rules were tested on small samples. The next job is to track the live hit rate with the bot's own report-card command and update the rules if needed.</p>
-      <p class="note warn">No date has been announced for a new version.</p>
+      <p>The rules trigger rarely: as of 22 December 2026 there has been no live BUY signal yet, and the example above comes from past data. Once the first live signals arrive, I will track the hit rate with the bot's report-card command and update the rules if needed.</p>
+      <p class="note warn">There is no date for a new version yet.</p>
       <div class="next-proj btns">
-        <a class="btn btn-ghost" href="/en/projects/bloomguard/">Next project: Bloomguard <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="/en/projects/bloomguard/">Next project: Bloomguard <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-arrow"/></svg></a>
       </div>
     </section>
   </div>
 </main>
 
 <dialog class="lightbox" aria-label="Large image">
-  <button class="close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=8#i-x"/></svg></button>
+  <button class="close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg?v=9#i-x"/></svg></button>
   <img alt="">
   <p></p>
 </dialog>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>© 2026 Çağlar Arslan · <a href="https://github.com/c4glars" rel="noopener">GitHub</a></p>
+    <p>© 2026 Çağlar Arslan, <a href="https://github.com/c4glars" rel="noopener">GitHub</a></p>
     <p><a href="/en/resources/">Credits and licenses</a></p>
   </div>
 </footer>
